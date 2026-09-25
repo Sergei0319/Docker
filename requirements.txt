@@ -1,0 +1,26 @@
+# FastAPI — веб-фреймворк, на котором строится всё API
+fastapi==0.115.0
+
+# Uvicorn — ASGI-сервер, который запускает FastAPI-приложение
+# [standard] подтягивает дополнительные оптимизации (uvloop, httptools)
+uvicorn[standard]==0.32.0
+
+# SQLAlchemy — ORM для работы с БД
+# [asyncio] устанавливает зелёные зависимости для async-режима
+sqlalchemy[asyncio]==2.0.36
+
+# asyncpg — асинхронный драйвер для PostgreSQL
+# без него SQLAlchemy не сможет работать с PostgreSQL в async
+asyncpg==0.30.0
+
+# Alembic — инструмент миграций для SQLAlchemy
+alembic==1.13.3
+
+# Pydantic — валидация и сериализация данных (используется FastAPI под капотом)
+pydantic==2.9.2
+
+# pydantic-settings — позволяет читать настройки из .env через Pydantic
+pydantic-settings==2.6.0
+
+# email-validator — нужен для EmailStr в схемах Pydantic
+email-validator==2.2.0
