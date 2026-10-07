@@ -4,3 +4,5 @@ __pycache__/
 .env
 .env.*
 .idea/
+.venv-clean/
+store.db
