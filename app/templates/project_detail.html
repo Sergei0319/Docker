@@ -1,0 +1,27 @@
+{# Файл project_detail.html — страница 2: один проект и его задачи #}
+{% extends "base.html" %}
+{% block title %}{{ project.name }}{% endblock %}
+{% block content %}
+<!-- Название проекта -->
+<h1>{{ project.name }}</h1>
+<!-- Поле owner из таблицы projects -->
+<p class="meta">Владелец: {{ project.owner }}</p>
+<!-- Ссылка на список задач с фильтром по этому project_id -->
+<p><a href="/tasks?project_id={{ project.id }}">Все задачи этого проекта</a></p>
+<h2>Задачи проекта</h2>
+{% if not tasks %}
+<p class="meta">В проекте пока нет задач.</p>
+{% else %}
+<ul class="list">
+  {% for task in tasks %}
+  <li>
+    <!-- Класс done-yes если task.done == True -->
+    <a href="/tasks/{{ task.id }}" class="{% if task.done %}done-yes{% endif %}">{{ task.title }}</a>
+    <span class="meta"> — {% if task.done %}выполнено{% else %}в работе{% endif %}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+<!-- Возврат к списку проектов (страница 1) -->
+<p><a class="btn btn-secondary" href="/">← К списку проектов</a></p>
+{% endblock %}

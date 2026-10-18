@@ -1,0 +1,47 @@
+# docker-compose.yml — оркестрация приложения FastAPI и PostgreSQL
+# Запуск: docker compose up --build
+
+services:
+  # Сервис базы данных PostgreSQL
+  db:
+    # Официальный образ PostgreSQL версии 16
+    image: postgres:16-alpine
+    # Имя контейнера для удобства отладки
+    container_name: todo_pg
+    # Переменные инициализации БД (совпадают с DATABASE_URL у app)
+    environment:
+      POSTGRES_USER: todo_user
+      POSTGRES_PASSWORD: todo_pass
+      POSTGRES_DB: todo_db
+    # Проброс порта 5432 на хост (опционально, для pgAdmin / psql с хоста)
+    ports:
+      - "5432:5432"
+    # Именованный том для постоянного хранения данных БД (требование билета: pgdata)
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Проверка готовности PostgreSQL перед стартом приложения
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U todo_user -d todo_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Сервис веб-приложения FastAPI
+  app:
+    # Сборка из локального Dockerfile в текущей директории
+    build: .
+    container_name: todo_app
+    # Порт приложения на хосте
+    ports:
+      - "8000:8000"
+    # URL подключения к БД внутри docker-сети (хост db — имя сервиса)
+    environment:
+      DATABASE_URL: postgresql://todo_user:todo_pass@db:5432/todo_db
+    # Приложение стартует только после успешного healthcheck базы
+    depends_on:
+      db:
+        condition: service_healthy
+
+# Объявление тома pgdata (данные PostgreSQL сохраняются между перезапусками)
+volumes:
+  pgdata:

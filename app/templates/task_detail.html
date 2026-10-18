@@ -1,0 +1,16 @@
+{# Файл task_detail.html — страница 4: просмотр задачи и переключение done #}
+{% extends "base.html" %}
+{% block title %}{{ task.title }}{% endblock %}
+{% block content %}
+<h1 class="{% if task.done %}done-yes{% endif %}">{{ task.title }}</h1>
+<p class="meta">ID: {{ task.id }}</p>
+<p class="meta">Проект: <a href="/projects/{{ task.project_id }}">{{ task.project.name }}</a></p>
+<p class="meta">Статус: {% if task.done %}<strong>выполнено</strong>{% else %}<strong>не выполнено</strong>{% endif %}</p>
+<!-- POST на toggle-done обновляет поле done в PostgreSQL -->
+<form method="post" action="/tasks/{{ task.id }}/toggle-done">
+  <button type="submit">
+    {% if task.done %}Снять отметку «выполнено»{% else %}Отметить выполненной{% endif %}
+  </button>
+</form>
+<p><a class="btn btn-secondary" href="/tasks">← К списку задач</a></p>
+{% endblock %}

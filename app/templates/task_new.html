@@ -1,0 +1,25 @@
+{# Файл task_new.html — страница 5: форма создания новой задачи #}
+{% extends "base.html" %}
+{% block title %}Новая задача{% endblock %}
+{% block content %}
+<h1>Создать задачу</h1>
+<!-- Вывод ошибки валидации из обработчика POST -->
+{% if error %}
+<div class="error">{{ error }}</div>
+{% endif %}
+<!-- POST /tasks/new — title, project_id, опциональный checkbox done -->
+<form method="post" action="/tasks/new">
+  <label for="title">Название задачи</label>
+  <input type="text" id="title" name="title" required maxlength="500" placeholder="Например: Подготовить отчёт">
+  <label for="project_id">Проект</label>
+  <select id="project_id" name="project_id" required>
+    {% for p in projects %}
+    <option value="{{ p.id }}">{{ p.name }}</option>
+    {% endfor %}
+  </select>
+  <label>
+    <input type="checkbox" name="done"> Уже выполнена
+  </label>
+  <button type="submit">Создать</button>
+</form>
+{% endblock %}

@@ -1,0 +1,28 @@
+{# Файл app/templates/base.html — базовый макет: head, nav, блок content для наследования #}
+<!DOCTYPE html>
+<!-- Язык документа для доступности -->
+<html lang="ru">
+<head>
+  <!-- Кодировка UTF-8 для кириллицы -->
+  <meta charset="UTF-8">
+  <!-- Адаптивность на мобильных -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Заголовок вкладки: block title переопределяется в дочерних шаблонах -->
+  <title>{% block title %}Тудушник{% endblock %}</title>
+  <!-- Подключение общего CSS через StaticFiles /static -->
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <!-- Обёртка контента по центру страницы -->
+  <div class="container">
+    <!-- Навигация на 5 основных разделов -->
+    <nav>
+      <a href="/">Проекты</a>
+      <a href="/tasks">Задачи</a>
+      <a href="/tasks/new">Новая задача</a>
+    </nav>
+    <!-- Место для уникального содержимого каждой страницы -->
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

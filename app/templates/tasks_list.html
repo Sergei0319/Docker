@@ -1,0 +1,31 @@
+{# Файл tasks_list.html — страница 3: список задач, фильтр по project_id #}
+{% extends "base.html" %}
+{% block title %}Список задач{% endblock %}
+{% block content %}
+<h1>Задачи</h1>
+<!-- GET-форма фильтрации по project_id (требование билета) -->
+<form method="get" action="/tasks">
+  <label for="project_id">Фильтр по проекту</label>
+  <select name="project_id" id="project_id">
+    <!-- Пустое значение — показать все задачи -->
+    <option value="" {% if filter_project_id is none %}selected{% endif %}>Все проекты</option>
+    {% for p in projects %}
+    <!-- selected если текущий фильтр совпадает с p.id -->
+    <option value="{{ p.id }}" {% if filter_project_id == p.id %}selected{% endif %}>{{ p.name }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit">Применить фильтр</button>
+</form>
+{% if not tasks %}
+<p class="meta">Задач не найдено{% if filter_project_id is not none %} для выбранного проекта{% endif %}.</p>
+{% else %}
+<ul class="list">
+  {% for task in tasks %}
+  <li>
+    <a href="/tasks/{{ task.id }}" class="{% if task.done %}done-yes{% endif %}">{{ task.title }}</a>
+    <span class="meta"> — проект: {{ task.project.name }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

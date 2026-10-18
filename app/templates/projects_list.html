@@ -1,0 +1,24 @@
+{# Файл projects_list.html — страница 1: список всех проектов #}
+{% extends "base.html" %}
+{# Заголовок вкладки браузера #}
+{% block title %}Список проектов{% endblock %}
+{% block content %}
+<!-- Заголовок страницы -->
+<h1>Проекты</h1>
+<!-- Если проектов нет — подсказка пользователю -->
+{% if not projects %}
+<p class="meta">Пока нет проектов. Демо-данные появятся после первого запуска с seed.</p>
+{% else %}
+<!-- Список ссылок на страницу каждого проекта -->
+<ul class="list">
+  {% for project in projects %}
+  <li>
+    <!-- Ссылка на страницу 2: /projects/{id} -->
+    <a href="/projects/{{ project.id }}">{{ project.name }}</a>
+    <!-- Владелец проекта из поля owner -->
+    <span class="meta"> — {{ project.owner }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}
